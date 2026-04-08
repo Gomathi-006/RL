@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-heist-env"
+version = "0.1.0"
+description = "Grid-based stealth heist environment for OpenEnv and RL experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openenv-core[core]>=0.2.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+huggingface = [
+    "transformers>=4.40.0",
+]
+ui = [
+    "gradio>=6.11.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+py-modules = ["agent", "env", "graders", "gradio_ui", "run_shadow_heist", "tasks"]

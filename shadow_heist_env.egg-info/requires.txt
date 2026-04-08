@@ -1,0 +1,7 @@
+openenv-core[core]>=0.2.3
+
+[dev]
+pytest>=8.0.0
+
+[huggingface]
+transformers>=4.40.0

@@ -1,0 +1,9 @@
+name: shadow_heist_env
+entry_point: env:ShadowHeistEnv
+tasks:
+  - name: collect_one
+    grader: graders:grade_easy
+  - name: safe_heist
+    grader: graders:grade_medium
+  - name: perfect_escape
+    grader: graders:grade_hard

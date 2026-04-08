@@ -1,0 +1,73 @@
+Metadata-Version: 2.4
+Name: openenv-card-battle
+Version: 0.1.0
+Summary: Deterministic card-battle puzzle environment packaged for OpenEnv
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: openenv-core[core]>=0.2.3
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# Card Battle OpenEnv Environment
+
+`card_battle_env` is a deterministic mini-game environment for evaluating agents on tactical card-play tasks. The agent plays short combat puzzles with a fixed hand, draw order, enemy intent, and task-specific success criteria.
+
+## Why this fits the prompt
+
+- Mini-game: a compact single-player card battle with attack, block, and setup cards
+- Increasing difficulty: 4 tasks, from a basic win to combo and survival constraints
+- Graders: deterministic task graders score the final state and expose check-level pass/fail details
+- Reward logic: dense shaping rewards for valid play, damage, and blocking, plus terminal grader-based bonuses
+- OpenEnv packaging: typed action/observation models, environment server, sync/async client, manifest, and tests
+
+## Tasks
+
+1. `first_blood`
+   Objective: win the opening fight.
+2. `tempo_rush`
+   Objective: win within 2 turns.
+3. `shield_wall`
+   Objective: win while taking at most 1 damage.
+4. `arcane_combo`
+   Objective: win with a final turn that plays at least 2 cards and ends with `fireball`.
+
+## Card set
+
+- `strike`: cost 1, deal 4 damage
+- `heavy_strike`: cost 2, deal 7 damage
+- `guard`: cost 1, gain 5 armor
+- `fireball`: cost 2, deal 6 damage
+- `meditate`: cost 0, draw 1 card and gain 1 energy
+
+## Install
+
+```bash
+python -m pip install -e .
+```
+
+## Run the server
+
+```bash
+uvicorn card_battle_env.server.app:app --reload --host 0.0.0.0 --port 8000
+```
+
+## Example client usage
+
+```python
+from card_battle_env import CardBattleAction, CardBattleEnv
+
+env = CardBattleEnv(base_url="http://localhost:8000").sync()
+
+with env:
+    result = env.reset(task_id="first_blood")
+    print(result.observation.summary)
+
+    result = env.step(CardBattleAction(action_type="play_card", card_id="strike"))
+    print(result.observation.summary, result.reward)
+```
+
+## Local tests
+
+```bash
+pytest
+```

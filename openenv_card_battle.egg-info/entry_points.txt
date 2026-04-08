@@ -1,0 +1,2 @@
+[console_scripts]
+card-battle-server = card_battle_env.server.app:main
